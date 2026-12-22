@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silver Jubilee for HWHL (25th Batch) | Entry Pass &amp; Attendance</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#064e3b',
+            emeraldMid: '#047857',
+            gold: '#d4af37',
+            goldLight: '#f6e27f',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f3f7f5;
+      color: #0f172a;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #064e3b 0%, #022c22 60%, #065f46 100%);
+    }
+    .silver-gold-border {
+      border: 2px solid rgba(212, 175, 55, 0.65);
+    }
+    .pass-card {
+      background: linear-gradient(180deg, #fffdf7 0%, #f4fbf7 52%, #eef7f2 100%);
+      box-shadow: 0 22px 45px -15px rgba(6, 78, 59, 0.25);
+    }
+    .gold-ribbon {
+      background: linear-gradient(90deg, #b48a1e 0%, #f6e27f 50%, #b48a1e 100%);
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-area {
+        box-shadow: none !important;
+        border: 2px solid #d4af37 !important;
+        margin: 0 auto !important;
+        max-width: 480px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="hero-gradient text-white shadow-lg no-print">
+    <div class="max-w-6xl mx-auto px-4 py-6 sm:py-7">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold tracking-wide bg-white/15 text-goldLight border border-gold/40">
+              25 Batch
+            </span>
+            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-emerald-900/70 text-emerald-100 border border-emerald-400/30">
+              25th Batch Milestone
+            </span>
+            <span id="staff-badge" class="hidden inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/50">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Staff Mode
+            </span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Silver Jubilee for HWHL
+          </h1>
+          <p class="text-emerald-100/90 text-sm sm:text-base mt-0.5">
+            Powered by Wellness Solutions &bull; Batches 24 &amp; 25
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:items-end text-xs sm:text-sm text-emerald-100/90 gap-1">
+          <div class="inline-flex items-center gap-1.5">
+            <i data-lucide="calendar" class="w-4 h-4 text-goldLight"></i>
+            <span>27 December 2026</span>
+          </div>
+          <div class="inline-flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-goldLight"></i>
+            <span>Royal Conference Hall, Classic Hotel, Imphal</span>
+          </div>
+          <button id="exit-staff-btn" onclick="exitStaffMode()" class="hidden mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white border border-white/20 transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Exit Staff
+          </button>
+        </div>
+      </div>
+
+      <!-- Staff Navigation Tabs (Hidden by default for guests) -->
+      <nav id="staff-nav" class="hidden mt-6 flex flex-wrap gap-2 border-t border-white/15 pt-4">
+        <button onclick="switchTab('guest')" id="tab-guest" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white text-emeraldDeep shadow-sm transition inline-flex items-center gap-2">
+          <i data-lucide="ticket" class="w-4 h-4"></i> Guest Entry Pass
+        </button>
+        <button onclick="switchTab('desk')" id="tab-desk" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-emerald-50 hover:bg-white/10 transition inline-flex items-center gap-2">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i> Check-In Desk
+        </button>
+        <button onclick="switchTab('sync')" id="tab-sync" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium text-emerald-50 hover:bg-white/10 transition inline-flex items-center gap-2">
+          <i data-lucide="sheet" class="w-4 h-4"></i> Google Sheets Sync
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl shadow-xl text-sm font-medium text-white bg-slate-900 flex items-center gap-2 no-print">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="toast-msg">Done</span>
+    </div>
+
+    <!-- ===================================== -->
+    <!-- TAB 1: GUEST ENTRY PASS (Public View) -->
+    <!-- ===================================== -->
+    <section id="panel-guest" class="space-y-6">
+      <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-sm border border-emerald-900/10 p-6 no-print">
+        <h2 class="font-serif text-xl font-bold text-slate-900 mb-1">Find Your Digital Entry Pass</h2>
+        <p class="text-sm text-slate-600 mb-4">
+          Enter your <strong>Serial Number (S.No.)</strong> or <strong>Full Name</strong> to view, save, or print your entry pass.
+        </p>
+        <form onsubmit="lookupGuest(event)" class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="guest-search-input"
+            type="text"
+            placeholder="e.g., 001 or your full name..."
+            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700 text-sm"
+            required
+          />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold text-sm transition inline-flex items-center justify-center gap-2">
+            <i data-lucide="search" class="w-4 h-4"></i> Get Pass
+          </button>
+        </form>
+        <p id="guest-search-error" class="hidden mt-3 text-sm text-rose-600 font-medium"></p>
+      </div>
+
+      <!-- Pass Card Preview -->
+      <div id="guest-pass-container" class="hidden max-w-md mx-auto">
+        <div id="print-area" class="pass-card rounded-3xl overflow-hidden silver-gold-border">
+          <!-- Pass Header -->
+          <div class="hero-gradient text-white px-6 py-5 text-center">
+            <div class="inline-flex items-center px-3 py-0.5 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-white/15 text-goldLight border border-gold/40 mb-2">
+              25th Batch Milestone &bull; Entry Pass
+            </div>
+            <h3 class="font-serif text-xl font-bold">Silver Jubilee for HWHL</h3>
+            <p class="text-xs text-emerald-100 mt-0.5">Powered by Wellness Solutions</p>
+          </div>
+          <div class="gold-ribbon h-1.5 w-full"></div>
+
+          <!-- Pass Body -->
+          <div class="p-6 space-y-4">
+            <!-- Name & Serial Box -->
+            <div class="rounded-2xl bg-emerald-950/[0.04] border border-emerald-800/15 p-4 flex items-start justify-between gap-3">
+              <div>
+                <p class="text-[10px] uppercase tracking-wider font-bold text-emerald-800/70">Attendee Name</p>
+                <p id="pass-name" class="text-lg font-bold text-slate-900 mt-0.5">—</p>
+              </div>
+              <div class="text-right shrink-0 bg-amber-50 border border-amber-300/80 rounded-xl px-3 py-1.5">
+                <p class="text-[10px] uppercase tracking-wider font-bold text-amber-800">Serial No.</p>
+                <p id="pass-serial" class="text-xl font-bold font-mono text-emeraldDeep leading-tight">000</p>
+              </div>
+            </div>
+
+            <!-- Health Buddy Box -->
+            <div class="rounded-2xl bg-amber-500/[0.08] border border-amber-400/35 px-4 py-3">
+              <p class="text-[10px] uppercase tracking-wider font-bold text-amber-900/75">Health Buddy</p>
+              <p id="pass-buddy" class="text-sm font-semibold text-slate-800 mt-0.5">—</p>
+            </div>
+
+            <!-- Batch & Role Grid -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-white/90 border border-emerald-900/10 px-4 py-3">
+                <p class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Batch</p>
+                <p id="pass-batch" class="text-sm font-bold text-emeraldDeep mt-0.5">—</p>
+              </div>
+              <div class="rounded-2xl bg-white/90 border border-emerald-900/10 px-4 py-3">
+                <p class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Role</p>
+                <span id="pass-role" class="inline-flex mt-0.5 px-2.5 py-0.5 rounded-full text-xs font-semibold">—</span>
+              </div>
+            </div>
+
+            <!-- QR Code -->
+            <div class="pt-1 flex flex-col items-center">
+              <div id="pass-qrcode" class="p-3 bg-white rounded-2xl border-2 border-gold/50 shadow-sm"></div>
+              <p class="text-[11px] text-emerald-900/75 font-medium mt-2">Present this QR code at the registration desk</p>
+            </div>
+
+            <!-- Status Strip -->
+            <div class="flex items-center justify-between rounded-xl bg-white/90 border border-emerald-900/10 px-4 py-2.5 text-xs">
+              <span class="font-medium text-slate-600">Attendance Status</span>
+              <span id="pass-status" class="px-2.5 py-1 rounded-full font-semibold">Pending</span>
+            </div>
+
+            <!-- Venue Footer -->
+            <div class="bg-emeraldDeep text-emerald-50 rounded-2xl p-3.5 text-center text-xs border border-gold/50">
+              <div class="font-semibold text-goldLight">27 December 2026</div>
+              <div class="mt-0.5">Royal Conference Hall, Classic Hotel, Imphal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pass Actions -->
+        <div class="flex flex-wrap gap-3 justify-center mt-5 no-print">
+          <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold text-sm transition inline-flex items-center gap-2 shadow-sm">
+            <i data-lucide="printer" class="w-4 h-4"></i> Print / Save as PDF
+          </button>
+          <button id="guest-self-checkin-btn" onclick="selfCheckInCurrent()" class="hidden px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm transition inline-flex items-center gap-2 shadow-sm">
+            <i data-lucide="check-circle" class="w-4 h-4"></i> Mark Present
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- TAB 2: CHECK-IN DESK (Staff Only)     -->
+    <!-- ===================================== -->
+    <section id="panel-desk" class="hidden space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Guests</p>
+          <p id="kpi-total" class="text-3xl font-bold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-emerald-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Checked In</p>
+          <p id="kpi-checked" class="text-3xl font-bold text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-amber-700">Pending</p>
+          <p id="kpi-pending" class="text-3xl font-bold text-amber-600 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-blue-200 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">Walk-ins</p>
+          <p id="kpi-walkins" class="text-3xl font-bold text-blue-700 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
+        <div class="flex flex-wrap gap-2 flex-1">
+          <input
+            id="desk-search"
+            type="text"
+            oninput="renderDeskTable()"
+            placeholder="Search Serial No. or Name..."
+            class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+          />
+          <select id="filter-batch" onchange="renderDeskTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+          <select id="filter-role" onchange="renderDeskTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="">All Roles</option>
+            <option value="Participant/Achiever">Participant/Achiever</option>
+            <option value="Guest">Guest</option>
+            <option value="Health Buddy">Health Buddy</option>
+          </select>
+          <select id="filter-status" onchange="renderDeskTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+            <option value="">All Status</option>
+            <option value="Present">Present</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openWalkinModal()" class="px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-semibold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> Add Walk-in
+          </button>
+          <button onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Guest Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3 font-semibold">Serial No.</th>
+                <th class="px-4 py-3 font-semibold">Name</th>
+                <th class="px-4 py-3 font-semibold">Health Buddy</th>
+                <th class="px-4 py-3 font-semibold">Batch</th>
+                <th class="px-4 py-3 font-semibold">Role</th>
+                <th class="px-4 py-3 font-semibold">Status &amp; Time</th>
+                <th class="px-4 py-3 font-semibold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="desk-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="desk-empty" class="hidden p-8 text-center text-sm text-slate-500">
+          No matching guests found.
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- TAB 3: GOOGLE SHEETS SYNC (Staff Only)-->
+    <!-- ===================================== -->
+    <section id="panel-sync" class="hidden space-y-6 max-w-3xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <h2 class="font-serif text-xl font-bold text-slate-900">Google Sheets Live Sync</h2>
+        <p class="text-sm text-slate-600">
+          Connect a Google Sheet via Apps Script so check-ins sync across multiple volunteer phones. Rows are matched strictly by <strong>Serial No. (Column A)</strong>.
+        </p>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Google Apps Script Web App URL</label>
+          <input
+            id="sheet-url-input"
+            type="url"
+            placeholder="https://script.google.com/macros/s/XXXX/exec"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+          />
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="saveSheetUrl()" class="px-4 py-2 rounded-xl bg-emeraldDeep hover:bg-emeraldMid text-white text-sm font-semibold">
+              Save URL
+            </button>
+            <button onclick="testSheetSync()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold">
+              Test Sync
+            </button>
+            <button onclick="syncFromSheet()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+              Pull Latest List
+            </button>
+          </div>
+          <p id="sync-status-msg" class="text-xs text-slate-500 pt-1"></p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-semibold text-slate-900">Apps Script Code (Copy &amp; Deploy as Web App)</h3>
+          <button onclick="copyAppsScript()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 inline-flex items-center gap-1">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Code
+          </button>
+        </div>
+        <p class="text-xs text-slate-600">
+          Sheet Columns: <code>Serial No | Name | Health Buddy | Batch | Role | Status | Timestamp</code>
+        </p>
+        <pre id="apps-script-code" class="bg-slate-900 text-emerald-200 p-4 rounded-xl text-xs overflow-x-auto leading-relaxed">function doGet() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const rows = sheet.getDataRange().getValues();
+  const headers = rows.shift();
+  const data = rows.map(r => ({
+    serial: String(r[0] || '').trim(),
+    name: String(r[1] || '').trim(),
+    healthBuddy: String(r[2] || '').trim(),
+    batch: String(r[3] || '').trim(),
+    role: String(r[4] || '').trim(),
+    status: String(r[5] || 'Pending').trim(),
+    timestamp: String(r[6] || '').trim()
+  }));
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, guests: data }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const body = JSON.parse(e.postData.contents);
+  const rows = sheet.getDataRange().getValues();
+  const targetSerial = String(body.serial || '').trim().toLowerCase();
+
+  for (let i = 1; i &lt; rows.length; i++) {
+    if (String(rows[i][0] || '').trim().toLowerCase() === targetSerial) {
+      sheet.getRange(i + 1, 6).setValue(body.status);
+      sheet.getRange(i + 1, 7).setValue(body.timestamp || '');
+      return ContentService.createTextOutput(JSON.stringify({ ok: true, updated: true }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+  sheet.appendRow([
+    body.serial, body.name, body.healthBuddy || '—',
+    body.batch, body.role, body.status, body.timestamp || ''
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, added: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Walk-in Modal -->
+  <div id="walkin-modal" class="fixed inset-0 z-40 hidden bg-slate-900/60 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold text-slate-900">Add Walk-in Guest</h3>
+        <button onclick="closeWalkinModal()" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="submitWalkin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Serial No.</label>
+          <input id="wi-serial" type="text" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label>
+          <input id="wi-name" type="text" required placeholder="e.g., Thangjam Anita Devi" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Health Buddy Name (optional)</label>
+          <input id="wi-buddy" type="text" placeholder="e.g., Coach Sudhir Sharma" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Batch</label>
+            <select id="wi-batch" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Role</label>
+            <select id="wi-role" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="Participant/Achiever">Participant/Achiever</option>
+              <option value="Guest" selected>Guest</option>
+              <option value="Health Buddy">Health Buddy</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeWalkinModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-sm font-semibold">Add &amp; Check In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 text-center no-print">
+    Silver Jubilee for HWHL (25th Batch) Celebration &bull; Powered by Wellness Solutions &bull; 27 December 2026 &bull; Royal Conference Hall, Classic Hotel, Imphal
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'hwhl_jubilee_serial_v2';
+    const SHEET_URL_KEY = 'hwhl_jubilee_sheet_url';
+    const STAFF_CODE = 'hwhl25';
+    const BATCH_OPTIONS = [
+      ...Array.from({ length: 26 }, (_, i) => `Batch ${i + 1}`),
+      'Both / Organiser'
+    ];
+
+    const DEFAULT_GUESTS = [
+      { serial: '001', name: 'Saikhom Romita Devi', healthBuddy: 'Coach Sudhir Sharma', batch: 'Batch 25', role: 'Participant/Achiever', status: 'Pending', timestamp: '', walkin: false },
+      { serial: '002', name: 'Biky Thokchom', healthBuddy: 'Coach Sudhir Sharma', batch: 'Batch 24', role: 'Participant/Achiever', status: 'Pending', timestamp: '', walkin: false },
+      { serial: '003', name: 'Sumitra Dahal', healthBuddy: 'Miss Langlen', batch: 'Batch 25', role: 'Participant/Achiever', status: 'Pending', timestamp: '', walkin: false },
+      { serial: '004', name: 'Pukhrambam Herojit', healthBuddy: 'Saikhom Romita Devi', batch: 'Batch 24', role: 'Guest', status: 'Pending', timestamp: '', walkin: false },
+      { serial: '005', name: 'Ibemhal', healthBuddy: 'Biky Thokchom', batch: 'Batch 25', role: 'Guest', status: 'Pending', timestamp: '', walkin: false },
+      { serial: '006', name: 'Miss Langlen', healthBuddy: 'Self', batch: 'Both / Organiser', role: 'Health Buddy', status: 'Pending', timestamp: '', walkin: false },
+      { serial: '007', name: 'Coach Sudhir Sharma', healthBuddy: 'Self', batch: 'Both / Organiser', role: 'Health Buddy', status: 'Pending', timestamp: '', walkin: false },
+      { serial: '008', name: 'Singhajit Laishram', healthBuddy: 'Self', batch: 'Both / Organiser', role: 'Health Buddy', status: 'Pending', timestamp: '', walkin: false }
+    ];
+
+    let guests = [];
+    let currentGuestSerial = null;
+    let isStaffMode = false;
+
+    function populateBatchSelects() {
+      const filterSelect = document.getElementById('filter-batch');
+      const walkinSelect = document.getElementById('wi-batch');
+
+      filterSelect.innerHTML = '<option value="">All Batches (1–26)</option>' +
+        BATCH_OPTIONS.map(b => `<option value="${b}">${b}</option>`).join('');
+
+      walkinSelect.innerHTML = BATCH_OPTIONS.map(b =>
+        `<option value="${b}"${b === 'Batch 25' ? ' selected' : ''}>${b}</option>`
+      ).join('');
+    }
+
+    function detectStaffMode() {
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash.toLowerCase();
+      return params.get('staff') === STAFF_CODE || hash === '#staff=' + STAFF_CODE;
+    }
+
+    function applyStaffModeUI() {
+      const staffNav = document.getElementById('staff-nav');
+      const staffBadge = document.getElementById('staff-badge');
+      const exitBtn = document.getElementById('exit-staff-btn');
+      const selfCheckinBtn = document.getElementById('guest-self-checkin-btn');
+
+      if (isStaffMode) {
+        staffNav.classList.remove('hidden');
+        staffBadge.classList.remove('hidden');
+        exitBtn.classList.remove('hidden');
+        if (currentGuestSerial) selfCheckinBtn.classList.remove('hidden');
+      } else {
+        staffNav.classList.add('hidden');
+        staffBadge.classList.add('hidden');
+        exitBtn.classList.add('hidden');
+        selfCheckinBtn.classList.add('hidden');
+        switchTab('guest');
+      }
+    }
+
+    function exitStaffMode() {
+      isStaffMode = false;
+      const cleanUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+      applyStaffModeUI();
+      showToast('Returned to Guest Mode');
+    }
+
+    function loadData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      guests = saved ? JSON.parse(saved) : [...DEFAULT_GUESTS];
+      const savedUrl = localStorage.getItem(SHEET_URL_KEY) || '';
+      document.getElementById('sheet-url-input').value = savedUrl;
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function switchTab(tab) {
+      if (!isStaffMode && tab !== 'guest') return;
+      ['guest', 'desk', 'sync'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-' + t);
+        if (btn) {
+          if (t === tab) {
+            btn.className = 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white text-emeraldDeep shadow-sm transition inline-flex items-center gap-2';
+          } else {
+            btn.className = 'tab-btn px-4 py-2 rounded-lg text-sm font-medium text-emerald-50 hover:bg-white/10 transition inline-flex items-center gap-2';
+          }
+        }
+      });
+      if (tab === 'desk') renderDeskTable();
+    }
+
+    function roleBadgeClasses(role) {
+      if (role === 'Participant/Achiever') return 'bg-emerald-100 text-emerald-800 border border-emerald-200';
+      if (role === 'Health Buddy') return 'bg-amber-100 text-amber-800 border border-amber-200';
+      return 'bg-slate-100 text-slate-700 border border-slate-200';
+    }
+
+    function lookupGuest(e) {
+      e.preventDefault();
+      const q = document.getElementById('guest-search-input').value.trim().toLowerCase();
+      const err = document.getElementById('guest-search-error');
+      const container = document.getElementById('guest-pass-container');
+
+      const found = guests.find(g =>
+        g.serial.toLowerCase() === q ||
+        g.name.toLowerCase().includes(q)
+      );
+
+      if (!found) {
+        err.textContent = 'No guest found matching that Serial Number or Name. Please check and try again.';
+        err.classList.remove('hidden');
+        container.classList.add('hidden');
+        currentGuestSerial = null;
+        return;
+      }
+
+      err.classList.add('hidden');
+      renderPass(found);
+      container.classList.remove('hidden');
+    }
+
+    function renderPass(g) {
+      currentGuestSerial = g.serial;
+      document.getElementById('pass-name').textContent = g.name;
+      document.getElementById('pass-buddy').textContent = g.healthBuddy || '—';
+      document.getElementById('pass-serial').textContent = g.serial;
+      document.getElementById('pass-batch').textContent = g.batch;
+
+      const roleEl = document.getElementById('pass-role');
+      roleEl.textContent = g.role;
+      roleEl.className = 'inline-flex mt-0.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ' + roleBadgeClasses(g.role);
+
+      const statusEl = document.getElementById('pass-status');
+      if (g.status === 'Present') {
+        statusEl.textContent = 'Present' + (g.timestamp ? ' • ' + g.timestamp : '');
+        statusEl.className = 'px-2.5 py-1 rounded-full font-semibold bg-emerald-100 text-emerald-800';
+      } else {
+        statusEl.textContent = 'Pending';
+        statusEl.className = 'px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-800';
+      }
+
+      const selfBtn = document.getElementById('guest-self-checkin-btn');
+      if (isStaffMode && g.status !== 'Present') {
+        selfBtn.classList.remove('hidden');
+      } else {
+        selfBtn.classList.add('hidden');
+      }
+
+      const qrEl = document.getElementById('pass-qrcode');
+      qrEl.innerHTML = '';
+      new QRCode(qrEl, {
+        text: `${g.serial} | ${g.name} | ${g.healthBuddy || '—'} | ${g.batch} | ${g.role}`,
+        width: 150,
+        height: 150,
+        colorDark: '#064e3b',
+        colorLight: '#ffffff',
+      });
+    }
+
+    function selfCheckInCurrent() {
+      if (!currentGuestSerial) return;
+      toggleCheckIn(currentGuestSerial);
+      const g = guests.find(x => x.serial === currentGuestSerial);
+      if (g) renderPass(g);
+    }
+
+    function formatTimeNow() {
+      return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function toggleCheckIn(serial) {
+      const g = guests.find(x => x.serial === serial);
+      if (!g) return;
+      if (g.status === 'Present') {
+        g.status = 'Pending';
+        g.timestamp = '';
+        showToast(`Marked ${g.name} as Pending`);
+      } else {
+        g.status = 'Present';
+        g.timestamp = formatTimeNow();
+        showToast(`Checked in ${g.name}`);
+      }
+      saveData();
+      renderDeskTable();
+      pushUpdateToSheet(g);
+    }
+
+    function renderDeskTable() {
+      const q = (document.getElementById('desk-search').value || '').trim().toLowerCase();
+      const fBatch = document.getElementById('filter-batch').value;
+      const fRole = document.getElementById('filter-role').value;
+      const fStatus = document.getElementById('filter-status').value;
+
+      document.getElementById('kpi-total').textContent = guests.length;
+      document.getElementById('kpi-checked').textContent = guests.filter(g => g.status === 'Present').length;
+      document.getElementById('kpi-pending').textContent = guests.filter(g => g.status !== 'Present').length;
+      document.getElementById('kpi-walkins').textContent = guests.filter(g => g.walkin).length;
+
+      const filtered = guests.filter(g => {
+        if (q && !(g.serial.toLowerCase().includes(q) || g.name.toLowerCase().includes(q))) return false;
+        if (fBatch && g.batch !== fBatch) return false;
+        if (fRole && g.role !== fRole) return false;
+        if (fStatus && g.status !== fStatus) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('desk-table-body');
+      const empty = document.getElementById('desk-empty');
+      tbody.innerHTML = '';
+
+      if (!filtered.length) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      filtered.forEach(g => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 transition';
+        const isPresent = g.status === 'Present';
+        tr.innerHTML = `
+          <td class="px-4 py-3 font-mono font-bold text-emeraldDeep">${g.serial}</td>
+          <td class="px-4 py-3 font-semibold text-slate-900">${g.name}${g.walkin ? ' <span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-blue-100 text-blue-700 font-semibold">Walk-in</span>' : ''}</td>
+          <td class="px-4 py-3 text-slate-600">${g.healthBuddy || '—'}</td>
+          <td class="px-4 py-3 text-slate-700">${g.batch}</td>
+          <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${roleBadgeClasses(g.role)}">${g.role}</span></td>
+          <td class="px-4 py-3">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${isPresent ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${g.status}</span>
+            ${g.timestamp ? `<span class="block text-[11px] text-slate-500 mt-0.5">${g.timestamp}</span>` : ''}
+          </td>
+          <td class="px-4 py-3 text-right">
+            <button onclick="toggleCheckIn('${g.serial}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${isPresent ? 'bg-slate-100 hover:bg-slate-200 text-slate-700' : 'bg-emeraldDeep hover:bg-emeraldMid text-white'}">
+              ${isPresent ? 'Undo' : 'Mark Present'}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function getNextSerial() {
+      const nums = guests.map(g => parseInt(g.serial, 10)).filter(n => !isNaN(n));
+      const next = nums.length ? Math.max(...nums) + 1 : 1;
+      return String(next).padStart(3, '0');
+    }
+
+    function openWalkinModal() {
+      document.getElementById('wi-serial').value = getNextSerial();
+      document.getElementById('wi-name').value = '';
+      document.getElementById('wi-buddy').value = '';
+      document.getElementById('walkin-modal').classList.remove('hidden');
+    }
+
+    function closeWalkinModal() {
+      document.getElementById('walkin-modal').classList.add('hidden');
+    }
+
+    function submitWalkin(e) {
+      e.preventDefault();
+      const serial = document.getElementById('wi-serial').value.trim();
+      if (guests.some(g => g.serial.toLowerCase() === serial.toLowerCase())) {
+        alert('That Serial Number already exists. Please use a unique one.');
+        return;
+      }
+      const newGuest = {
+        serial,
+        name: document.getElementById('wi-name').value.trim(),
+        healthBuddy: document.getElementById('wi-buddy').value.trim() || '—',
+        batch: document.getElementById('wi-batch').value,
+        role: document.getElementById('wi-role').value,
+        status: 'Present',
+        timestamp: formatTimeNow(),
+        walkin: true
+      };
+      guests.push(newGuest);
+      saveData();
+      closeWalkinModal();
+      renderDeskTable();
+      pushUpdateToSheet(newGuest);
+      showToast(`Added & checked in ${newGuest.name}`);
+    }
+
+    function exportCSV() {
+      const header = ['Serial No', 'Name', 'Health Buddy', 'Batch', 'Role', 'Status', 'Timestamp'];
+      const rows = guests.map(g => [
+        g.serial, g.name, g.healthBuddy || '—', g.batch, g.role, g.status, g.timestamp || ''
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const csv = [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'HWHL_Silver_Jubilee_Attendance.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported');
+    }
+
+    function saveSheetUrl() {
+      const url = document.getElementById('sheet-url-input').value.trim();
+      localStorage.setItem(SHEET_URL_KEY, url);
+      document.getElementById('sync-status-msg').textContent = url ? 'Sheet URL saved.' : 'Sheet URL cleared.';
+      showToast('Sync URL saved');
+    }
+
+    async function testSheetSync() {
+      const url = document.getElementById('sheet-url-input').value.trim();
+      const msg = document.getElementById('sync-status-msg');
+      if (!url) {
+        msg.textContent = 'Please paste your Apps Script Web App URL first.';
+        return;
+      }
+      msg.textContent = 'Testing connection...';
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        msg.textContent = data.ok ? `Connected! Found ${data.guests.length} rows in Google Sheet.` : 'Connected, but response format was unexpected.';
+      } catch (err) {
+        msg.textContent = 'Connection failed. Ensure the Web App is deployed with access set to "Anyone".';
+      }
+    }
+
+    async function syncFromSheet() {
+      const url = document.getElementById('sheet-url-input').value.trim();
+      const msg = document.getElementById('sync-status-msg');
+      if (!url) {
+        msg.textContent = 'Please paste your Apps Script Web App URL first.';
+        return;
+      }
+      msg.textContent = 'Pulling latest list...';
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.guests)) {
+          guests = data.guests.map(g => ({ ...g, walkin: false }));
+          saveData();
+          renderDeskTable();
+          msg.textContent = `Synced ${guests.length} guests from Google Sheets.`;
+          showToast('List synced from Google Sheets');
+        }
+      } catch (err) {
+        msg.textContent = 'Could not pull data from sheet.';
+      }
+    }
+
+    async function pushUpdateToSheet(guest) {
+      const url = localStorage.getItem(SHEET_URL_KEY);
+      if (!url) return;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(guest)
+        });
+      } catch (e) {
+        console.warn('Sheet sync skipped:', e);
+      }
+    }
+
+    function copyAppsScript() {
+      const code = document.getElementById('apps-script-code').textContent;
+      navigator.clipboard.writeText(code).then(() => showToast('Apps Script copied!'));
+    }
+
+    // Initialize
+    populateBatchSelects();
+    loadData();
+    isStaffMode = detectStaffMode();
+    applyStaffModeUI();
+    renderDeskTable();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
